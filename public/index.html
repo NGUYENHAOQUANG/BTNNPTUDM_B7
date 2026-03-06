@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý User & Role</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Quản lý Ứng Dụng</h1>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="openTab('users', event)">
+          Users
+        </button>
+        <button class="tab-btn" onclick="openTab('roles', event)">Roles</button>
+        <button class="tab-btn" onclick="openTab('actions', event)">
+          Action (/enable & /disable)
+        </button>
+      </div>
+
+      <!-- Users Tab -->
+      <div id="users" class="tab-content active">
+        <h2>Danh sách User</h2>
+        <form id="userForm">
+          <input type="text" id="u_username" placeholder="Username" required />
+          <input
+            type="password"
+            id="u_password"
+            placeholder="Password"
+            required
+          />
+          <input type="email" id="u_email" placeholder="Email" required />
+          <input type="text" id="u_fullName" placeholder="Full Name" />
+          <input
+            type="text"
+            id="u_avatarUrl"
+            placeholder="Avatar URL (Optional)"
+          />
+          <select id="u_role">
+            <option value="">-- Select Role --</option>
+          </select>
+          <button type="submit">Thêm User</button>
+        </form>
+        <table id="userTable">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Email</th>
+              <th>Full Name</th>
+              <th>Status</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Roles Tab -->
+      <div id="roles" class="tab-content">
+        <h2>Danh sách Role</h2>
+        <form id="roleForm">
+          <input type="text" id="r_name" placeholder="Role Name" required />
+          <input type="text" id="r_description" placeholder="Description" />
+          <button type="submit">Thêm Role</button>
+        </form>
+        <table id="roleTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Actions Tab -->
+      <div id="actions" class="tab-content">
+        <h2>Kích hoạt / Vô hiệu hóa User</h2>
+        <form id="actionForm">
+          <input type="email" id="a_email" placeholder="Email" required />
+          <input type="text" id="a_username" placeholder="Username" required />
+          <div class="action-buttons">
+            <button
+              type="button"
+              class="btn-enable"
+              onclick="changeStatus('/api/users/enable')"
+            >
+              Enable User
+            </button>
+            <button
+              type="button"
+              class="btn-disable"
+              onclick="changeStatus('/api/users/disable')"
+            >
+              Disable User
+            </button>
+          </div>
+        </form>
+        <div id="actionResult"></div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
